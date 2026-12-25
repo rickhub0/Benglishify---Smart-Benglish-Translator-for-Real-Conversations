@@ -11,6 +11,11 @@ export function proxyAI(path){
   if(own||extension){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');}
   if(req.method==='OPTIONS')return (own||extension?res.status(204):res.status(403)).end();
   if(req.method!=='POST')return res.status(405).json({error:'Method not allowed.'});
+  // Browser CORS controls response access, not whether an incoming POST reaches inference.
+  // Reject explicitly unsupported/malformed origins while preserving non-browser clients
+  // and the original website/extension contract. This is not authentication.
+  if(req.headers.origin !== undefined && !own && !extension)
+    return res.status(403).json({error:'Origin not allowed.'});
   const raw=req.body;
   const grammar=path==='/api/grammar', text=raw?.text;
   if(typeof text!=='string'||!text.trim()||text.length>2000||

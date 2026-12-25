@@ -30,7 +30,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { translate, TranslationResult, syncMasterDictionary } from "./services/translationService";
+import { translate, TranslationResult } from "./services/translationService";
 import { submitCorrection } from "./services/correctionService";
 import { speechService } from "./services/speechService";
 import { transliterationService } from "./services/transliterationService";
@@ -97,12 +97,6 @@ function TranslatorContent() {
 
     return () => {clearTimeout(timer); translationSequence.current++;};
   }, [inputText, direction, isVoiceMode]);
-
-  useEffect(() => {
-    if (user) {
-      syncMasterDictionary();
-    }
-  }, [user]);
 
   const handleTranslate = async (overrideDirection?: TranslationDirection, overrideText?: string) => {
     const textToTranslate = overrideText || inputText;

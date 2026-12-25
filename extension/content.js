@@ -1,13 +1,16 @@
 let settings = {
   autoTranslate: false,
-  tooltipEnabled: true,
+  tooltipEnabled: false,
   languageMode: 'benglish-to-english'
 };
 
 // Load settings and initialize
 chrome.storage.local.get(['settings'], (result) => {
   if (result.settings) {
-    settings = { ...settings, ...result.settings };
+    settings = { ...settings, ...result.settings,
+      autoTranslate: result.settings.autoTranslate === true,
+      tooltipEnabled: result.settings.tooltipEnabled === true
+    };
   }
   
   // Run auto-translate if enabled

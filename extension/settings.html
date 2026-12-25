@@ -64,16 +64,16 @@
 
     <main>
       <div class="setting-item">
-        <span>Auto Translate</span>
+        <span>Auto Translate page text</span>
         <label class="toggle">
-          <input type="checkbox" id="auto-translate">
+          <input type="checkbox" id="auto-translate" aria-label="Auto Translate page text">
           <span class="slider"></span>
         </label>
       </div>
       <div class="setting-item">
-        <span>Show Tooltip on Hover</span>
+        <span>Translate on Hover</span>
         <label class="toggle">
-          <input type="checkbox" id="tooltip-enabled">
+          <input type="checkbox" id="tooltip-enabled" aria-label="Translate on Hover">
           <span class="slider"></span>
         </label>
       </div>
@@ -87,10 +87,10 @@
     </main>
 
     <footer style="font-size: 10px; color: #999; text-align: center; display: block;">
-      Benglishify Chrome Extension v1.0
+      Benglishify Chrome Extension
     </footer>
   </div>
   <script src="settings.js"></script>
-<p style="font-size:12px;padding:8px 12px;">Online translation sends selected text to Benglishify and Cloudflare Workers AI. Auto-translate is optional; translations may be cached locally. Avoid confidential text.</p>
+<p style="font-size:12px;padding:8px 12px;">Online translation can send entered or selected text to Benglishify and Cloudflare Workers AI. Enabling hover or page auto-translate can send detected webpage text without a separate click on each phrase. Both are off by default for new installs. The extension may store your last input and page translations locally. Turn these options off and reload open pages to stop automatic translation. Avoid confidential text.</p>
 </body>
 </html>

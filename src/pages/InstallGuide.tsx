@@ -174,7 +174,7 @@ export default function InstallGuide() {
                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
                  {[
                    { name: "Web", icon: <Globe className="w-6 h-6" />, status: "Live" },
-                   { name: "Chrome Extension", icon: <Box className="w-6 h-6" />, status: "Live" },
+                   { name: "Chrome Extension", icon: <Box className="w-6 h-6" />, status: "Unpacked preview" },
                    { name: "Mobile App", icon: <Smartphone className="w-6 h-6" />, status: "Coming Soon", highlight: true },
                  ].map((item) => (
                    <div key={item.name} className={cn(
@@ -193,6 +193,10 @@ export default function InstallGuide() {
                      </span>
                    </div>
                  ))}
+               </div>
+               <div className="relative z-10 text-left text-sm leading-relaxed text-white/90 bg-white/5 rounded-2xl p-5">
+                 <h4 className="font-bold text-white mb-2">Chrome extension preview</h4>
+                 <p>This version is available for testing with the project's extension folder, not as a confirmed Chrome Web Store listing. If you have the trusted project files, open <code>chrome://extensions/</code>, turn on Developer mode, choose Load unpacked, then select the <code>extension</code> folder. Only enable hover or automatic page translation on pages you intend to translate.</p>
                </div>
             </div>
           </motion.section>

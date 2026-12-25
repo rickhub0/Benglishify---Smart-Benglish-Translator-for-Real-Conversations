@@ -11,9 +11,6 @@ export function handleFirestoreError(error:unknown,operationType:OperationType,p
   // Do not dump user identifiers or input text into logs.
   throw new Error('Could not '+operationType+' '+(path||'data')+'. Please try again.',{cause:error});
 }
-export async function syncMasterDictionary(){
-  try{await getDocs(query(collection(db,"translations"),limit(500)));}catch{/* Offline is supported for known local phrases. */}
-}
 const translationCache=new Map<string,TranslationResult>();
 function remember(key:string,result:TranslationResult){
   if(translationCache.size>=100){const first=translationCache.keys().next().value;if(first)translationCache.delete(first);}

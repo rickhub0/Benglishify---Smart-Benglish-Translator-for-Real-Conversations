@@ -6,13 +6,13 @@ const backBtn = document.getElementById('back-btn');
 // Load settings
 chrome.storage.local.get(['settings'], (result) => {
   if (result.settings) {
-    autoTranslate.checked = result.settings.autoTranslate;
-    tooltipEnabled.checked = result.settings.tooltipEnabled;
+    autoTranslate.checked = result.settings.autoTranslate === true;
+    tooltipEnabled.checked = result.settings.tooltipEnabled === true;
     languageMode.value = result.settings.languageMode || 'benglish-to-english';
   } else {
     // Defaults
     autoTranslate.checked = false;
-    tooltipEnabled.checked = true;
+    tooltipEnabled.checked = false;
     languageMode.value = 'benglish-to-english';
   }
 });
