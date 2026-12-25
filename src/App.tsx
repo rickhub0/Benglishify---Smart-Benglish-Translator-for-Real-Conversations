@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { 
   Languages, 
@@ -35,7 +35,7 @@ import { submitCorrection } from "./services/correctionService";
 import { speechService } from "./services/speechService";
 import { transliterationService } from "./services/transliterationService";
 import { checkGrammar, GrammarCheckResult } from "./services/grammarlyService";
-import { TranslationDirection, ConversationContext } from "./services/geminiService";
+import { TranslationDirection, ConversationContext } from "./services/aiService";
 import { cn } from "./lib/utils";
 import Layout from "./components/Layout";
 import AboutPage from "./pages/About";
@@ -74,9 +74,12 @@ function TranslatorContent() {
   const [isCheckingGrammar, setIsCheckingGrammar] = useState(false);
   const [showGrammarModal, setShowGrammarModal] = useState(false);
 
+  const translationSequence = useRef(0);
   // Debounced translation effect
   useEffect(() => {
     if (isVoiceMode) return; // Only for text mode
+    translationSequence.current++;
+    setIsLoading(false);
     
     if (!inputText.trim()) {
       setResult(null);
@@ -85,12 +88,12 @@ function TranslatorContent() {
     }
 
     // Faster debounce for "live" feel
-    const debounceTime = inputText.length < 10 ? 150 : 300;
+    const debounceTime = 850;
     const timer = setTimeout(() => {
       handleTranslate();
     }, debounceTime); 
 
-    return () => clearTimeout(timer);
+    return () => {clearTimeout(timer); translationSequence.current++;};
   }, [inputText, direction, isVoiceMode]);
 
   useEffect(() => {
@@ -103,12 +106,14 @@ function TranslatorContent() {
     const textToTranslate = overrideText || inputText;
     if (!textToTranslate.trim()) return;
     
+    const sequence = ++translationSequence.current;
     // Only show loading if it's taking more than 200ms to avoid flickering for cached results
-    const loadingTimer = setTimeout(() => setIsLoading(true), 200);
+    const loadingTimer = setTimeout(() => {if(sequence===translationSequence.current)setIsLoading(true);}, 200);
     setTranslationError(null);
     try {
       const translationDirection = overrideDirection || direction;
       const translation = await translate(textToTranslate, translationDirection, history);
+      if(sequence!==translationSequence.current)return;
       setResult(translation);
       
       // For voice input, update the live previews with the AI-refined results
@@ -124,11 +129,12 @@ function TranslatorContent() {
         return updated.slice(-5); // Keep last 5 for context
       });
     } catch (error: any) {
-      console.error("Translation error:", error);
+      if(sequence!==translationSequence.current)return;
+      setResult(null);
       setTranslationError(error.message || "An unexpected error occurred during translation.");
     } finally {
       clearTimeout(loadingTimer);
-      setIsLoading(false);
+      if(sequence===translationSequence.current)setIsLoading(false);
     }
   };
 
@@ -286,7 +292,7 @@ function TranslatorContent() {
       setGrammarResult(res);
       setShowGrammarModal(true);
     } catch (error) {
-      console.error("Grammar check error:", error);
+      setTranslationError(error instanceof Error ? error.message : "Grammar check is unavailable.");
     } finally {
       setIsCheckingGrammar(false);
     }
@@ -656,6 +662,7 @@ function TranslatorContent() {
                 </motion.div>
               )}
               <textarea
+                maxLength={2000}
                 value={inputText}
                 onChange={(e) => {
                   const text = e.target.value;
@@ -680,7 +687,7 @@ function TranslatorContent() {
                 </button>
               )}
               <div className="absolute bottom-4 md:bottom-6 right-4 md:right-6 flex items-center gap-2 md:gap-3">
-                <span className="text-[10px] md:text-xs text-gray-400 dark:text-gray-600 font-sans">{inputText.length} / 5000</span>
+                <span className="text-[10px] md:text-xs text-gray-400 dark:text-gray-600 font-sans">{inputText.length} / 2000</span>
                 <button
                   onClick={handleVoiceInput}
                   className={cn(
@@ -737,7 +744,7 @@ function TranslatorContent() {
                         {result.source.replace('-', ' ')}
                       </span>
                       <span className="text-[10px] md:text-xs text-gray-400 dark:text-gray-600 font-sans">
-                        Confidence: {(result.confidence * 100).toFixed(0)}%
+                        {result.source === "offline" ? "Common phrase dictionary" : "Review important translations"}
                       </span>
                       <button
                         onClick={() => {
@@ -833,7 +840,7 @@ function TranslatorContent() {
             </div>
             <h3 className="text-sm md:text-base font-semibold mb-1 md:mb-2 dark:text-white">Hybrid Engine</h3>
             <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-              Combines rule-based mapping with advanced AI to handle slang, spelling variations, and context.
+              Combines an offline phrase dictionary with Cloudflare AI for slang, spelling variations, and context.
             </p>
           </div>
           <div className="bg-white dark:bg-[#1E1E1E] p-4 md:p-6 rounded-xl md:rounded-2xl border border-gray-100 dark:border-[#2E2E2E] shadow-sm transition-colors">
@@ -842,7 +849,7 @@ function TranslatorContent() {
             </div>
             <h3 className="text-sm md:text-base font-semibold mb-1 md:mb-2 dark:text-white">Smart Learning</h3>
             <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-              Our system logs unknown phrases to improve accuracy over time through community-driven data.
+              Suggested corrections help improve translations. Unsubmitted phrases are not automatically stored by Benglishify. Online AI translates text via Cloudflare; dictionary lookups use Firebase. Avoid sharing personal or confidential text.
             </p>
           </div>
           <div className="bg-white dark:bg-[#1E1E1E] p-4 md:p-6 rounded-xl md:rounded-2xl border border-gray-100 dark:border-[#2E2E2E] shadow-sm transition-colors">

@@ -1,13 +1,15 @@
 import express from "express";
 import path from "path";
+import { pathToFileURL } from "node:url";
 import { createServer as createViteServer } from "vite";
 import cors from "cors";
+import { proxyAI } from "./worker/proxy";
 
 export async function createApp() {
   const app = express();
 
   app.use(cors());
-  app.use(express.json());
+  app.use(express.json({limit:"16kb"}));
 
   // API routes
   const apiRouter = express.Router();
@@ -16,6 +18,8 @@ export async function createApp() {
     res.json({ status: "ok" });
   });
 
+  apiRouter.post("/translate", proxyAI("/api/translate"));
+  apiRouter.post("/grammar", proxyAI("/api/grammar"));
   app.use("/api", apiRouter);
   app.use("/api", (req, res) => {
     res.status(404).json({ error: `API route not found: ${req.method} ${req.url}` });
@@ -50,6 +54,6 @@ const startServer = async () => {
   });
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startServer();
 }

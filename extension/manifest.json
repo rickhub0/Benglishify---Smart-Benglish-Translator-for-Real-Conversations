@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Benglishify - Smart Benglish Translator",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Smart Benglish-to-English and English-to-Benglish translator with AI-powered context awareness.",
   "icons": {
     "16": "logo.png",
@@ -25,9 +25,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
-const API_URL = 'https://ais-dev-tnccjdrj3s2vquwn4fxgph-477798320912.europe-west2.run.app/api/translate';
+const API_URL = 'https://benglishify.in/api/translate';
 
 let translationTimeout;
+let latestRequest=0;
 let currentDirection = 'benglish-to-english';
 
 const inputText = document.getElementById('input-text');
@@ -32,6 +33,7 @@ chrome.storage.local.get(['direction', 'lastInput'], (result) => {
 });
 
 inputText.addEventListener('input', () => {
+  latestRequest++;
   clearTimeout(translationTimeout);
   const text = inputText.value.trim();
   
@@ -40,7 +42,7 @@ inputText.addEventListener('input', () => {
     return;
   }
 
-  translationTimeout = setTimeout(handleTranslate, 500);
+  translationTimeout = setTimeout(handleTranslate, 850);
   chrome.storage.local.set({ lastInput: text });
 });
 
@@ -65,6 +67,10 @@ async function handleTranslate() {
   const text = inputText.value.trim();
   if (!text) return;
 
+  const ticket=++latestRequest;
+  const actualDirection=currentDirection==="benglish-to-english" && /[\u0980-\u09FF]/.test(text) ? "bengali-to-english" : currentDirection;
+  const phrase=offlineTranslate(text,actualDirection);
+  if(phrase){showResult(targetText(phrase,actualDirection));return;}
   showLoading();
 
   try {
@@ -75,19 +81,19 @@ async function handleTranslate() {
       },
       body: JSON.stringify({
         text,
-        direction: currentDirection
+        direction: actualDirection
       }),
     });
 
     if (!response.ok) {
-      throw new Error('Translation failed');
+      const data=await response.json().catch(()=>({})); throw new Error(data.error || 'Translation failed');
     }
 
     const data = await response.json();
-    showResult(data.translatedText);
+    if(ticket===latestRequest)showResult(data.translatedText);
   } catch (error) {
     console.error('Translation error:', error);
-    showResult('Error: Could not connect to translation service.');
+    if(ticket===latestRequest)showResult(error.message || 'Translation service unavailable.');
   }
 }
 

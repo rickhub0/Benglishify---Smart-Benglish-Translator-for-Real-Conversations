@@ -23,6 +23,10 @@ While Google Translate offers extensive language support, Benglishify specifical
 
 This tech stack allows for robust application performance while ensuring maintainability and scalability.
 
+## Free AI migration
+
+The website and extension use a server-side Cloudflare Workers AI translation/grammar service instead of Gemini. A small offline dictionary handles known common phrases; other requests need network and remaining provider quota. Existing community corrections remain opt-in. No claim of guaranteed unlimited or perfect translation is made.
+
 ## Getting Started Guide
 1. **Visit the Live Website:** Go to [benglishify.in](http://benglishify.in)
 2. **Create an Account:** Sign up with your email for a personalized experience.

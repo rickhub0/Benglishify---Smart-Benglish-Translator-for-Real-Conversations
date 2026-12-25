@@ -86,7 +86,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 relative z-10">AI Context Engine</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                  Most translators fail at Benglish because it&apos;s non-standard. Our engine uses <strong>Gemini 3 AI</strong> to understand slang, abbreviations, and modern social media context.
+                  Most translators fail at Benglish because it&apos;s non-standard. Our engine uses <strong>Cloudflare Workers AI</strong> to understand slang, abbreviations, and modern social media context.
                 </p>
               </div>
 
@@ -108,7 +108,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 relative z-10">Cloud Accuracy</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                  By leveraging state-of-the-art <strong>Gemini AI</strong> models, we deliver instant and accurate results for the most complex Bengali phrases.
+                  By leveraging state-of-the-art <strong>Cloudflare Workers AI</strong> models, we aim to deliver useful results for Bengali phrases, and the free daily quota may be exhausted. Common offline phrases still work.
                 </p>
               </div>
             </div>

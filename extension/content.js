@@ -91,12 +91,13 @@ async function showTooltip(text, x, y, forcedDirection = null) {
           <span id="b-close" style="cursor: pointer; font-size: 16px; line-height: 1;">✕</span>
         </div>
       </div>
-      <div style="font-weight: 500; margin-top: 4px;">${response.translatedText}</div>
+      <div class="b-translation-text" style="font-weight: 500; margin-top: 4px;"></div>
     `;
     
-    document.getElementById('b-copy').addEventListener('click', () => {
+    tooltipElement.querySelector('.b-translation-text').textContent = response.translatedText;
+    tooltipElement.querySelector('#b-copy').addEventListener('click', () => {
       navigator.clipboard.writeText(response.translatedText).then(() => {
-        const copyBtn = document.getElementById('b-copy');
+        const copyBtn = tooltipElement.querySelector('#b-copy');
         copyBtn.innerText = '✅';
         setTimeout(() => {
           if (copyBtn) copyBtn.innerText = '📋';
@@ -104,12 +105,12 @@ async function showTooltip(text, x, y, forcedDirection = null) {
       });
     });
 
-    document.getElementById('b-close').addEventListener('click', () => {
+    tooltipElement.querySelector('#b-close').addEventListener('click', () => {
       tooltipElement.style.display = 'none';
     });
 
   } catch (error) {
-    tooltipElement.innerHTML = `<div style="color: #f44336;">Error: ${error.message}</div>`;
+    const errorNode=document.createElement("div");errorNode.style.color="#f44336";errorNode.textContent="Error: "+error.message;tooltipElement.replaceChildren(errorNode);
     setTimeout(() => {
       tooltipElement.style.display = 'none';
     }, 3000);

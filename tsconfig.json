@@ -22,5 +22,14 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "exclude": [
+    "node_modules",
+    "worker/node_modules",
+    "worker/.cloudflare",
+    "worker/.cf-build",
+    "worker/cloudflare.config.ts",
+    "worker/vite.config.ts",
+    "dist"
+  ]
 }

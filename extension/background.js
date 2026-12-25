@@ -1,4 +1,5 @@
-const API_URL = 'https://ais-dev-tnccjdrj3s2vquwn4fxgph-477798320912.europe-west2.run.app/api/translate';
+importScripts("phrase-dictionary.js");
+const API_URL = 'https://benglishify.in/api/translate';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
@@ -31,6 +32,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 async function handleTranslation(text, direction = 'benglish-to-english') {
+  if(direction==="benglish-to-english" && /[\u0980-\u09FF]/.test(text))direction="bengali-to-english";
+  const known=offlineTranslate(text,direction);if(known)return targetText(known,direction);
   try {
     const response = await fetch(API_URL, {
       method: 'POST',
@@ -41,7 +44,7 @@ async function handleTranslation(text, direction = 'benglish-to-english') {
     });
 
     if (!response.ok) {
-      throw new Error('Translation failed');
+      const data=await response.json().catch(()=>({})); throw new Error(data.error || 'Translation failed');
     }
 
     const data = await response.json();
