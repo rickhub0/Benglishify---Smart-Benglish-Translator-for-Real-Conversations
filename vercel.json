@@ -1,15 +1,1 @@
-{
-  "framework": "vite",
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/about",
-      "destination": "/"
-    },
-    {
-      "source": "/install",
-      "destination": "/"
-    }
-  ]
-}
+{"framework":"vite","cleanUrls":true,"trailingSlash":false,"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}

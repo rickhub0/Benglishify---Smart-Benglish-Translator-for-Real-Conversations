@@ -20,7 +20,7 @@ export default function AboutPage() {
                   <span className="text-blue-600 dark:text-blue-400">Reimagined.</span>
                 </h2>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                  <strong>Benglishify.in</strong> is more than a translator. It is a specialized linguistic platform built for the way 300 million people speak in the digital age. We bridge the gap between traditional scripts and the modern phonetic alphabet used in texting, social media, and international business.
+                  <strong>Benglishify.in</strong> is more than a translator. It is a specialized linguistic platform built for Bengali speakers who communicate in Latin letters. We bridge the gap between traditional scripts and the modern phonetic alphabet used in texting, social media, and international business.
                 </p>
                 <div className="p-6 bg-white dark:bg-[#1E1E1E] rounded-3xl border border-gray-100 dark:border-[#2E2E2E] shadow-sm">
                   <h4 className="font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
@@ -28,7 +28,7 @@ export default function AboutPage() {
                     What is Benglish?
                   </h4>
                   <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                    Benglish is the phonetic representation of the Bengali language using Roman (Latin) characters. It is the &quot;language of the internet&quot; in West Bengal and Bangladesh, often full of unique spelling variations that traditional translators like Google Translate fail to understand accurately.
+                    Benglish is the phonetic representation of the Bengali language using Roman (Latin) characters. It is the &quot;language of the internet&quot; in West Bengal and Bangladesh, often full of unique spelling variations that can be difficult to translate accurately.
                   </p>
                 </div>
               </div>
@@ -50,7 +50,7 @@ export default function AboutPage() {
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">Slang & Dialect Awareness</h3>
                   </div>
                   <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed pl-14">
-                    Our AI is trained on regional dialects (Dhaka, Kolkata, Sylhet) and modern internet slang, ensuring that &quot;tora ki korchis?&quot; turns into natural English, not just a literal word-map.
+                    The AI attempts to interpret regional usage and online slang, so &quot;tora ki korchis?&quot; turns into natural English, not just a literal word-map.
                   </p>
                 </div>
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 relative z-10">AI Context Engine</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                  Most translators fail at Benglish because it&apos;s non-standard. Our engine uses <strong>Cloudflare Workers AI</strong> to understand slang, abbreviations, and modern social media context.
+                  Benglish uses non-standard spellings, which can make translation difficult. Our engine uses <strong>Cloudflare Workers AI</strong> to understand slang, abbreviations, and modern social media context.
                 </p>
               </div>
 
@@ -97,7 +97,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 relative z-10">Smart Disambiguation</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                  Words like <em>&quot;kal&quot;</em> can mean yesterday or tomorrow. Benglishify analyzes tense markers and context to give you the perfect translation every single time.
+                  Words like <em>&quot;kal&quot;</em> can mean yesterday or tomorrow. Benglishify analyzes tense markers and context to suggest a context-aware translation; check important results.
                 </p>
               </div>
 

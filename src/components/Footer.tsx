@@ -10,7 +10,7 @@ export default function Footer() {
           <p className="text-gray-400 dark:text-gray-500 text-[10px] md:text-xs">© 2026 Benglishify.in for the Bengali community.</p>
         </div>
         
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap justify-center items-center gap-4 md:gap-6">
           <Link 
             to="/install" 
             className="text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2 text-sm font-medium"
@@ -25,6 +25,7 @@ export default function Footer() {
             <Info className="w-5 h-5" />
             <span>About</span>
           </Link>
+          <Link to="/privacy" className="text-gray-600 dark:text-gray-300 text-sm font-medium hover:underline">Privacy</Link>
           <a 
             href="https://github.com/rickhub0" 
             target="_blank" 

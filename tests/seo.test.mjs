@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('verified ads.txt, robots and sitemap exist',()=>{assert.match(read('public/ads.txt'),/^google\.com, pub-1253481365280977, DIRECT, f08c47fec0942fa0\s*$/);assert.match(read('public/robots.txt'),/Sitemap: https:\/\/benglishify\.in\/sitemap\.xml/); const xml=read('public/sitemap.xml');for(const p of ['/','/about','/install','/privacy'])assert.ok(xml.includes('<loc>https://benglishify.in'+p+'</loc>'));});
+test('SEO build emits stable separate canonicals and metadata',()=>{const build=JSON.parse(read('package.json')).scripts.build;assert.match(build,/build-seo/);const m=read('scripts/build-seo.mjs');assert.match(m,/canonical/);assert.match(m,/WebSite/);assert.ok(existsSync(new URL('../public/og-image.png',import.meta.url)));const conf=JSON.parse(read('vercel.json'));assert.ok(!conf.rewrites?.some(r=>r.destination==='/' && ['/about','/install','/privacy'].includes(r.source)));});
+test('privacy route, footer link and Google account marker',()=>{assert.match(read('src/App.tsx'),/path="\/privacy"/);assert.match(read('src/components/Footer.tsx'),/to="\/privacy"/);assert.match(read('index.html'),/google-adsense-account/);assert.match(read('src/pages/Privacy.tsx'),/Firebase/);assert.match(read('src/pages/Privacy.tsx'),/Cloudflare/);});

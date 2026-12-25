@@ -40,6 +40,8 @@ import { cn } from "./lib/utils";
 import Layout from "./components/Layout";
 import AboutPage from "./pages/About";
 import InstallGuide from "./pages/InstallGuide";
+import PrivacyPage from "./pages/Privacy";
+import PageMeta from "./components/PageMeta";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 
@@ -1056,12 +1058,13 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter><PageMeta />
           <Layout>
             <Routes>
               <Route path="/" element={<TranslatorContent />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/install" element={<InstallGuide />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
             </Routes>
           </Layout>
         </BrowserRouter>
