@@ -3,7 +3,7 @@ import path from "path";
 import { pathToFileURL } from "node:url";
 import { createServer as createViteServer } from "vite";
 import cors from "cors";
-import { proxyAI } from "./worker/proxy";
+import { proxyAI } from "./worker/proxy.mjs";
 
 export async function createApp() {
   const app = express();

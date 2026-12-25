@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {proxyAI} from '../worker/proxy.ts';
+import {proxyAI} from '../worker/proxy.mjs';
 function reply(){return {statusCode:200,headers:{},body:undefined,setHeader(n,v){this.headers[n.toLowerCase()]=v;return this},status(s){this.statusCode=s;return this},json(v){this.body=v;return this},end(){return this}};}
 test('public API rejects non-POST requests before inference',async()=>{const r=reply();await proxyAI('/api/translate')({method:'GET',headers:{},body:null},r);assert.equal(r.statusCode,405);assert.equal(r.headers['cache-control'],'no-store');});
 test('public API rejects oversized input without inference',async()=>{const r=reply();await proxyAI('/api/translate')({method:'POST',headers:{},body:{text:'x'.repeat(2001),direction:'benglish-to-english'}},r);assert.equal(r.statusCode,400);});
