@@ -1,3 +1,4 @@
+import Editorial from '../components/Editorial';
 const logo = "https://benglishify.in/logo.png";
 import { Info, Sparkles, ArrowRightLeft, Github, Instagram, Languages, Sun, Moon } from "lucide-react";
 import { motion } from "motion/react";
@@ -135,14 +136,14 @@ export default function AboutPage() {
                       <div className="w-10 h-10 rounded-full bg-gray-900 dark:bg-gray-800 text-white flex items-center justify-center shrink-0 font-bold text-sm group-hover:bg-orange-600 dark:group-hover:bg-orange-500 transition-colors shadow-lg">2</div>
                       <div>
                         <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-1">Contextual Analysis</h5>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Our AI identifies intent, emotion, and temporal markers to ensure the English version sounds natural and idiomatic.</p>
+                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Our AI attempts to interpret intent and tense markers to suggest a natural translation. It may misread context.</p>
                       </div>
                     </li>
                     <li className="flex gap-6 group">
                       <div className="w-10 h-10 rounded-full bg-gray-900 dark:bg-gray-800 text-white flex items-center justify-center shrink-0 font-bold text-sm group-hover:bg-green-600 dark:group-hover:bg-green-500 transition-colors shadow-lg">3</div>
                       <div>
                         <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-1">Continuous Feedback</h5>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Every time you suggest a correction, you help the system learn the evolving slang of our vibrant 100M+ community.</p>
+                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">If you choose to submit a correction, the suggestion is stored for review and may help improve future translations.</p>
                       </div>
                     </li>
                   </ul>
@@ -163,7 +164,7 @@ export default function AboutPage() {
                           <Sparkles className="w-10 h-10 text-blue-400" />
                         </div>
                         <p className="text-xl md:text-2xl font-medium leading-relaxed italic text-white/90">
-                          &quot;Finally, a translator that actually speaks like we do in our WhatsApp groups and comments.&quot;
+                          Help Bengali speakers express everyday messages in the script or language that best fits the conversation.
                         </p>
                         <div className="pt-4">
                           <div className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-400 mb-1">Our Mission</div>
@@ -181,6 +182,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        <div className="max-w-4xl mx-auto px-4 py-12"><Editorial route="/about" /></div>
       </main>
 
   );

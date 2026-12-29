@@ -1,3 +1,4 @@
+import Editorial from '../components/Editorial';
 import { Smartphone, Chrome, Compass, Share, MoreVertical, PlusSquare, ArrowLeft, Download, Globe, Box, Info } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
@@ -200,6 +201,7 @@ export default function InstallGuide() {
                </div>
             </div>
           </motion.section>
+          <Editorial route="/install" />
         </motion.div>
       </main>
 

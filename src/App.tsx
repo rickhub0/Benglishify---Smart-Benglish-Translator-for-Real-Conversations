@@ -1,3 +1,4 @@
+import Editorial from './components/Editorial';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -827,6 +828,8 @@ function TranslatorContent() {
             </div>
           </div>
         )}
+
+        <Editorial route="/" />
 
         {/* Features / Info Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
